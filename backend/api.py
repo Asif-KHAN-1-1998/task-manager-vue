@@ -7,7 +7,7 @@ from models import TaskStatus, Task, TaskCreate, TaskUpdate
 router = APIRouter()
 
 
-@router.get("/tasks/", operation_id="some_specific_id_you_define")
+@router.get("/tasks/", operation_id="some_specific_id")
 async def root():
     """
     Модуль Tasks.
@@ -69,3 +69,4 @@ async def update_task(data: TaskUpdate,  session: SessionDep):
     session.commit()
     session.refresh(founded_task)
     return {"task_updated": True}
+
